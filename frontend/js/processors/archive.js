@@ -75,11 +75,11 @@ async function extractEntry(file, e, budget) {
   if (e.method === 0) { budget.used += raw.size; if (budget.used > MAX_TOTAL) throw new Error(BOMB); return raw; }
   if (e.method !== 8) throw new Error('Не удалось открыть ZIP: метод сжатия не поддерживается.');
   const reader = raw.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = []; let size = 0;
-  for (;;) { // потоковая распаковка со счётчиком: превышение лимита останавливает работу, не раздувая память
+  for (; ;) { // потоковая распаковка со счётчиком: превышение лимита останавливает работу, не раздувая память
     const { done, value } = await reader.read().catch(() => { throw new Error('Не удалось открыть ZIP: файл повреждён.'); });
     if (done) break; size += value.length; budget.used += value.length;
-    if (budget.used > MAX_TOTAL) { reader.cancel().catch(() => {}); throw new Error(BOMB); }
-    if (size > e.usize) { reader.cancel().catch(() => {}); throw new Error('Архив повреждён или подделан: размер файла не совпадает с заголовком.'); }
+    if (budget.used > MAX_TOTAL) { reader.cancel().catch(() => { }); throw new Error(BOMB); }
+    if (size > e.usize) { reader.cancel().catch(() => { }); throw new Error('Архив повреждён или подделан: размер файла не совпадает с заголовком.'); }
     parts.push(value);
   }
   return new Blob(parts);
@@ -114,5 +114,5 @@ export async function libarchive(files, o, ctx) {
       out.push({ name: cleanPath((x.path || '') + (x.file.name || '')) || 'file', blob });
     }
     return out;
-  } finally { try { await ar.close(); } catch {} }
+  } finally { try { await ar.close(); } catch { } }
 }

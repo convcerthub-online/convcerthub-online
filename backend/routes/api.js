@@ -15,7 +15,7 @@ async function officeToPdf(req, res) {
   if (!officeLimit(clientIp(req))) throw new HttpError(429, 'Слишком много запросов. Подождите минуту.');
   if (!(await office.isAvailable())) throw new HttpError(501, 'На сервере не установлен LibreOffice.');
   if (active >= MAX_ACTIVE) throw new HttpError(503, 'Сервер занят конвертацией. Повторите через несколько секунд.');
-  let name = ''; try { name = decodeURIComponent(req.headers['x-filename'] || ''); } catch {}
+  let name = ''; try { name = decodeURIComponent(req.headers['x-filename'] || ''); } catch { }
   const ext = (/\.([a-z0-9]+)$/i.exec(name) || [])[1]?.toLowerCase();
   if (!['docx', 'doc', 'odt', 'rtf'].includes(ext)) throw new HttpError(400, 'Поддерживаются только DOCX, DOC, ODT и RTF.');
   const buf = await readBody(req, MAX_OFFICE_MB * 1048576);

@@ -20,9 +20,9 @@ function candidates() {
 // Завершить процесс вместе с дочерними: на Windows — taskkill, на Unix — вся группа процессов
 function killTree(p) {
   try {
-    if (WIN) spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }).on('error', () => {});
+    if (WIN) spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }).on('error', () => { });
     else process.kill(-p.pid, 'SIGKILL');
-  } catch { try { p.kill('SIGKILL'); } catch {} }
+  } catch { try { p.kill('SIGKILL'); } catch { } }
 }
 function run(bin, args, timeout, env) {
   return new Promise((resolve, reject) => {
@@ -42,7 +42,7 @@ async function detect() {
   for (const bin of candidates()) {
     if (path.isAbsolute(bin)) { if (await exists(bin)) return bin; continue; }
     if (WIN) continue; // на Windows без абсолютного пути проверить нечем: `soffice --version` там ничего не печатает
-    try { await run(bin, ['--version'], 15000, process.env); return bin; } catch {}
+    try { await run(bin, ['--version'], 15000, process.env); return bin; } catch { }
   }
   return null;
 }
@@ -73,6 +73,6 @@ async function officeToPdf(buf, ext) {
     const out = await fs.readFile(path.join(dir, 'input.pdf'));
     if (out.slice(0, 4).toString() !== '%PDF') throw new Error('bad output');
     return out;
-  } finally { fs.rm(dir, { recursive: true, force: true }).catch(() => {}); }
+  } finally { fs.rm(dir, { recursive: true, force: true }).catch(() => { }); }
 }
 module.exports = { officeToPdf, isAvailable, checkType };

@@ -54,7 +54,7 @@ export async function password(files, o) {
   const sets = ['abcdefghijklmnopqrstuvwxyz']; if (o.upper === '1') sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ'); if (o.digits === '1') sets.push('0123456789'); if (o.symbols === '1') sets.push('!@#$%^&*()-_=+[]{};:,.?');
   const pool = sets.join(''), chars = sets.map((s) => s[rnd(s.length)]);
   while (chars.length < len) chars.push(pool[rnd(pool.length)]);
-  for (let i = chars.length - 1; i > 0; i--) { const j = rnd(i + 1); [chars[i], chars[j]] = [chars[j], chars[i]]; }
+  for (let i = chars.length - 1; i > 0; i--) { const j = rnd(i + 1);[chars[i], chars[j]] = [chars[j], chars[i]]; }
   return [{ text: chars.join(''), copy: true, note: `≈ ${Math.round(len * Math.log2(pool.length))} бит энтропии. Генерация выполнена локально, пароль никуда не отправляется.` }];
 }
 
@@ -100,7 +100,7 @@ export async function metadata(files) {
   row('Изменён', new Date(f.lastModified).toLocaleString('ru-RU'));
   const T = f.type || '';
   if (T.startsWith('image/') && e !== 'svg') {
-    try { const b = await createImageBitmap(f); row('Размеры', `${b.width}×${b.height} px`); b.close(); } catch {}
+    try { const b = await createImageBitmap(f); row('Размеры', `${b.width}×${b.height} px`); b.close(); } catch { }
     if (e === 'jpg' || e === 'jpeg') { const x = await exif(f).catch(() => null); if (x && Object.keys(x).length) { L.push('', 'EXIF:'); Object.entries(x).forEach(([k, v]) => row('  ' + k, v)); } else row('EXIF', 'не найдено'); }
   } else if (T.startsWith('video/') || T.startsWith('audio/')) {
     const m = await mediaInfo(f, T.startsWith('video/') ? 'video' : 'audio');
@@ -109,7 +109,7 @@ export async function metadata(files) {
     try {
       const m = await import('/vendor/pdfjs/pdf.min.mjs'); m.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
       const d = await m.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise, i = (await d.getMetadata()).info || {};
-      row('Страниц', d.numPages); ['Title', 'Author', 'Subject', 'Creator', 'Producer', 'CreationDate', 'PDFFormatVersion'].forEach((k) => i[k] && row(k, i[k]));
+      row('Страниц', d.numPages);['Title', 'Author', 'Subject', 'Creator', 'Producer', 'CreationDate', 'PDFFormatVersion'].forEach((k) => i[k] && row(k, i[k]));
     } catch { row('PDF', 'не удалось прочитать (повреждён или защищён паролем)'); }
   }
   return [{ text: L.join('\n') }];

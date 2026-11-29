@@ -34,6 +34,6 @@ export async function ffRun(file, { pre = [], args = [], out }, ctx) {
     return new Blob([data], { type: MIME[extOf(out)] || 'application/octet-stream' });
   } finally {
     ff.off('progress', onProg); ff.off('log', onLog);
-    for (const n of [inName, outName]) { try { await ff.deleteFile(n); } catch {} }
+    for (const n of [inName, outName]) { try { await ff.deleteFile(n); } catch { } }
   }
 }

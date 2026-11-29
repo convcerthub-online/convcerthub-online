@@ -6,7 +6,7 @@ try {
     const m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/.exec(l);
     if (m && !l.trim().startsWith('#') && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
   }
-} catch {}
+} catch { }
 const { securityHeaders } = require('./utils/security');
 const { send, HttpError } = require('./utils/http');
 const { serveFile } = require('./utils/static');
@@ -21,7 +21,7 @@ const VENDOR = { // клиентские библиотеки отдаются �
   jszip: 'jszip/dist', ffmpeg: '@ffmpeg/ffmpeg/dist/esm', 'ffmpeg-core': '@ffmpeg/core/dist/esm', heic2any: 'heic2any/dist',
   libarchive: 'libarchive.js/dist', 'qrcode-generator': 'qrcode-generator',
 };
-const ROUTES = { '/api/health': api.health, '/api/convert/office-to-pdf': api.officeToPdf, '/api/contact': api.contact };
+const ROUTES = { '/api/health': api.health, '/api/contact': api.contact };
 
 const server = http.createServer(async (req, res) => {
   securityHeaders(res);

@@ -11,7 +11,7 @@ export function officeToPdf(files, o, ctx) {
     x.onerror = () => reject(new Error('Нет связи с сервером.'));
     x.onload = async () => {
       if (x.status === 200) return resolve([{ name: `${baseName(f.name)}.pdf`, blob: x.response }]);
-      let msg = `Ошибка сервера (${x.status}).`; try { msg = JSON.parse(await x.response.text()).error || msg; } catch {}
+      let msg = `Ошибка сервера (${x.status}).`; try { msg = JSON.parse(await x.response.text()).error || msg; } catch { }
       reject(new Error(msg));
     };
     x.send(f);

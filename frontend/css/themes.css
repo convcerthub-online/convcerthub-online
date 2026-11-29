@@ -1,4 +1,29 @@
 /* Темы: светлая (по умолчанию) и тёмная. Токены из прототипа ConvertHub */
-:root{--bg:#f7f8fc;--surface:#fff;--surface2:#f1f3fa;--text:#20243a;--muted:#788097;--line:#e7e9f1;--blue:#5268e8;--blue2:#7184ff;--purple:#8a63e8;--green:#21a77a;--shadow:0 12px 35px rgba(39,49,94,.07);--radius:18px}
-body.dark{color-scheme:dark}
-body.dark{--bg:#111526;--surface:#1a2035;--surface2:#252c45;--text:#f0f2ff;--muted:#a1aac4;--line:#303954;--shadow:0 12px 35px rgba(0,0,0,.2)}
+:root {
+    --bg: #f7f8fc;
+    --surface: #fff;
+    --surface2: #f1f3fa;
+    --text: #20243a;
+    --muted: #788097;
+    --line: #e7e9f1;
+    --blue: #5268e8;
+    --blue2: #7184ff;
+    --purple: #8a63e8;
+    --green: #21a77a;
+    --shadow: 0 12px 35px rgba(39, 49, 94, .07);
+    --radius: 18px
+}
+
+body.dark {
+    color-scheme: dark
+}
+
+body.dark {
+    --bg: #111526;
+    --surface: #1a2035;
+    --surface2: #252c45;
+    --text: #f0f2ff;
+    --muted: #a1aac4;
+    --line: #303954;
+    --shadow: 0 12px 35px rgba(0, 0, 0, .2)
+}
